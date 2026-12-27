@@ -82,7 +82,7 @@
   ],
   "articles": [
     {
-      "title": "Por que todo processo ruim acaba virando uma planilha?",
+      "title": "Por que todo processo ruim acaba virando uma planilha?",
       "slug": "processo-ruim-planilha",
       "category": "Processos / Tecnologia",
       "author": "POKE",
@@ -95,7 +95,7 @@
       "status": "published"
     },
     {
-      "title": "Sua empresa precisa mesmo de outro software?",
+      "title": "Sua empresa precisa mesmo de outro software?",
       "slug": "precisa-de-outro-software",
       "category": "Produto",
       "author": "POKE",
@@ -121,7 +121,7 @@
       "status": "published"
     },
     {
-      "title": "Seu site é bonito. Mas alguém encontra ele?",
+      "title": "Seu site é bonito. Mas alguém encontra ele?",
       "slug": "site-bonito-quem-encontra",
       "category": "SEO / Design",
       "author": "POKE",
@@ -134,13 +134,13 @@
       "status": "published"
     },
     {
-      "title": "Antes de escolher a ferramenta, entenda o fluxo.",
+      "title": "Antes de escolher a ferramenta, entenda o fluxo.",
       "slug": "entenda-o-fluxo",
       "category": "Estratégia",
       "author": "POKE",
       "summary": "A melhor ferramenta não resolve um fluxo que ninguém conseguiu explicar. Comece pelo que realmente acontece.",
       "content": "",
-      "imageUrl": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1800&q=86",
+      "imageUrl": "/assets/fotos/reuniao.webp",
       "url": "/insights/entenda-o-fluxo/",
       "publishedAt": "2026-07-16",
       "featured": false,
