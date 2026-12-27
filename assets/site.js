@@ -230,6 +230,20 @@
   initializeArticleGalleries();
   window.addEventListener('poke:content-ready', initializeArticleGalleries);
 
+  /* Projetos da home: o primeiro clique abre a barra, o segundo leva ao projeto. */
+  document.querySelectorAll('[data-barras]').forEach(group => {
+    const bars = [...group.querySelectorAll('.barra')];
+    const open = bar => bars.forEach(item => item.classList.toggle('is-active', item === bar));
+    bars.forEach(bar => {
+      bar.addEventListener('click', event => {
+        if (bar.classList.contains('is-active') || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        open(bar);
+      });
+      bar.addEventListener('keyup', event => { if (event.key === 'Tab') open(bar); });
+    });
+  });
+
   const filters = document.querySelectorAll('[data-project-filter]');
   filters.forEach(filter => filter.addEventListener('click', () => {
     const category = filter.dataset.projectFilter;
@@ -331,11 +345,11 @@
       payload.submitted_at = new Date().toISOString();
       const submit = contactForm.querySelector('[type="submit"]');
       if (!endpoint) {
-        status.innerHTML = 'O envio ainda não foi configurado. Escreva para <a href="mailto:contato@seudominio.com.br">contato@seudominio.com.br</a>.';
+        status.innerHTML = 'O envio ainda não foi configurado. Escreva para <a href="mailto:contato@pokecomunicacao.com.br">contato@pokecomunicacao.com.br</a>.';
         return;
       }
       submit.disabled = true;
-      submit.textContent = 'ENVIANDO…';
+      submit.textContent = 'Enviando...';
       try {
         // no-cors: o Apps Script responde por um redirecionamento que alguns navegadores
         // bloqueiam por CORS. A entrega acontece do mesmo jeito; só não lemos a resposta.
@@ -350,7 +364,7 @@
         status.textContent = 'Não foi possível enviar agora. Tente novamente ou fale conosco por e-mail.';
       } finally {
         submit.disabled = false;
-        submit.textContent = 'ENVIAR MENSAGEM →';
+        submit.textContent = 'Enviar';
       }
     });
   }
@@ -376,7 +390,7 @@
       }
       const label = submit.textContent;
       submit.disabled = true;
-      submit.textContent = 'ENVIANDO…';
+      submit.textContent = 'Enviando...';
       try {
         // no-cors: o Apps Script responde por um redirecionamento que alguns navegadores
         // bloqueiam por CORS. A entrega acontece do mesmo jeito; só não lemos a resposta.
@@ -400,4 +414,57 @@
       }
     });
   }
+
+  // Voltar: retorna para onde a pessoa estava; sem histórico no site, usa o link.
+  document.querySelectorAll('[data-voltar]').forEach(link => {
+    link.dataset.noPageTransition = '';
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      let interno = false;
+      try { interno = new URL(document.referrer).origin === location.origin && history.length > 1; } catch (error) { interno = false; }
+      if (!interno) return;
+      event.preventDefault();
+      history.back();
+    });
+  });
+
+  // Produtos: o cartão abre no lugar, sem sair da página.
+  const produtos = [...document.querySelectorAll('.prod')];
+  let abrindo = null;
+  const abrirProduto = (alvo, direto) => {
+    const mudar = () => {
+      produtos.forEach(produto => {
+        const aberto = produto === alvo && !produto.classList.contains('aberto');
+        produto.classList.toggle('aberto', aberto);
+        const botao = produto.querySelector('.abre');
+        botao.setAttribute('aria-expanded', String(aberto));
+        botao.querySelector('[data-rot]').textContent = aberto ? 'Fechar' : 'Ver mais';
+      });
+      const topo = alvo.getBoundingClientRect().top;
+      if (topo < 90 || topo > innerHeight * .45) scrollTo({ top: scrollY + topo - 104, behavior: 'instant' });
+    };
+    abrindo?.skipTransition();
+    if (direto || prefersReducedMotion || !document.startViewTransition) { mudar(); return; }
+    // Cada cartão vira uma peça solta: a tela cresce do lugar em que a pessoa tocou.
+    const topo = document.querySelector('.site-header');
+    produtos.forEach(produto => { produto.style.viewTransitionName = produto.id; produto.style.viewTransitionClass = 'prod'; });
+    if (topo) topo.style.viewTransitionName = 'topo';
+    const passo = document.startViewTransition(mudar);
+    abrindo = passo;
+    passo.ready.then(() => {
+      if (!alvo.classList.contains('aberto')) return;
+      alvo.querySelectorAll('.prod__corpo > *').forEach((peca, ordem) => peca.animate(
+        [{ opacity: 0, transform: 'translateY(26px) scale(.97)' }, { opacity: 1, transform: 'none' }],
+        { duration: 620, delay: 160 + ordem * 90, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'backwards' }));
+    }).catch(() => {});
+    passo.finished.finally(() => {
+      if (abrindo !== passo) return;
+      abrindo = null;
+      produtos.forEach(produto => { produto.style.viewTransitionName = ''; });
+      if (topo) topo.style.viewTransitionName = '';
+    });
+  };
+  produtos.forEach(produto => produto.querySelector('.abre').addEventListener('click', () => abrirProduto(produto)));
+  const inicial = produtos.find(produto => `#${produto.id}` === location.hash);
+  if (inicial) abrirProduto(inicial, true);
 })();

@@ -26,21 +26,21 @@
       <button class="lead-modal__close" type="button" data-lead-close aria-label="Fechar">×</button>
       <span class="eyebrow">Comece um projeto</span>
       <h2 id="lead-modal-title">Vamos conversar.</h2>
-      <p class="lead-modal__lead">Conte para a gente onde está o atrito. Estudamos seu caso e voltamos com uma proposta de solução.</p>
+      <p class="lead-modal__lead">Conte o que você precisa. A gente estuda o caso e responde por e-mail.</p>
       <form novalidate>
         <div class="lead-modal__row">
           <label>Seu nome<input name="nome" autocomplete="name" required></label>
           <label>Nome da sua empresa<input name="empresa" autocomplete="organization" required></label>
         </div>
         <label>Seu e-mail<input name="email" type="email" autocomplete="email" required></label>
-        <label>Nos conte qual problema você quer resolver. Iremos estudar seu caso e te trazer uma solução.<textarea name="mensagem" required></textarea></label>
+        <label>O que você precisa?<textarea name="mensagem" required></textarea></label>
         <div class="lead-modal__actions">
           <button class="lead-modal__submit" type="submit">Enviar <span>→</span></button>
           <p class="lead-modal__status" data-lead-status role="status" aria-live="polite"></p>
         </div>
       </form>
       <div class="lead-modal__done" data-lead-done hidden>
-        <p>Recebemos. Vamos estudar o seu caso e voltamos com uma solução pelo e-mail informado.</p>
+        <p>Recebemos. A gente responde no e-mail informado.</p>
         <button class="lead-modal__submit" type="button" data-lead-close>Fechar</button>
       </div>
     </div>`;
@@ -99,9 +99,9 @@
       submitted_at: new Date().toISOString()
     });
     submit.disabled = true;
-    submit.textContent = 'ENVIANDO…';
+    submit.textContent = 'Enviando...';
     setStatus('');
-    // Sem limite, uma requisição parada deixava o botão em "ENVIANDO…" para sempre.
+    // Sem limite, uma requisição parada deixava o botão em "Enviando..." para sempre.
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {

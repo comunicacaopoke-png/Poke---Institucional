@@ -6,7 +6,7 @@
 
 .marca{position:relative;isolation:isolate;padding:clamp(84px,10vw,140px) 0;overflow:hidden}
 .marca__grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(40px,5vw,86px);align-items:center}
-.marca__eyebrow{display:block;margin:0 0 18px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.marca__eyebrow{display:block;margin:0 0 18px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
 .marca__logo{display:block;height:34px;width:auto;margin:0 0 26px}
 .marca h2{margin:0 0 20px}
 .marca__lead{margin:0 0 30px;max-width:46ch}
@@ -23,7 +23,7 @@
 .marca--ping .marca__placa{display:inline-flex;align-items:center;margin:0 0 26px;padding:11px 18px;
   border-radius:12px;background:#016AF9;box-shadow:0 6px 18px rgba(1,106,249,.22)}
 .marca--ping .marca__placa img{height:22px;width:auto;display:block}
-.marca--ping h2{font:700 clamp(36px,4.3vw,60px)/1.05 Sora,Inter,sans-serif;letter-spacing:-.05em;color:#111827}
+.marca--ping h2{font:700 clamp(36px,4.3vw,60px)/1.05 Sora,Inter,sans-serif;letter-spacing:-.03em;color:#111827}
 .marca--ping .marca__lead{font-size:17px;line-height:1.7;color:#667085}
 .marca--ping .marca__btn--1{background:#016AF9;color:#fff;box-shadow:0 4px 10px rgba(1,106,249,.14)}
 .marca--ping .marca__btn--1:hover{background:#005DE0;transform:translateY(-1px)}
@@ -54,20 +54,20 @@
 .marca--playo:before{content:"";position:absolute;z-index:-1;inset:-30% 30% 40% -20%;
   background:radial-gradient(closest-side,rgba(108,99,255,.13),transparent);pointer-events:none}
 .marca--playo .marca__logo{height:40px;filter:drop-shadow(0 0 24px rgba(108,99,255,.20))}
-.marca--playo .marca__eyebrow{color:#6C63FF;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:500}
+.marca--playo .marca__eyebrow{color:#6C63FF;font-family:"Manrope",system-ui,sans-serif;font-weight:500}
 .marca--playo h2{font:700 clamp(34px,4.1vw,56px)/1.08 Inter,sans-serif;letter-spacing:-.04em;color:#EEEEF5}
 .marca--playo .marca__lead{font-size:17px;line-height:1.7;color:#9090A8}
 .marca--playo .marca__btn--1{background:#6C63FF;color:#fff;box-shadow:0 0 24px rgba(108,99,255,.20)}
 .marca--playo .marca__btn--1:hover{background:#8B7FFF;transform:translateY(-1px)}
 .marca--playo .marca__btn--2{border-color:rgba(255,255,255,.07);color:#EEEEF5}
 .marca--playo .marca__btn--2:hover{border-color:rgba(108,99,255,.22)}
-.marca--playo .marca__nota{color:#9090A8;font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em}
+.marca--playo .marca__nota{color:#9090A8;font-family:"Manrope",system-ui,sans-serif;letter-spacing:.04em}
 
 /* o mock: painel de controle das telas */
 .playo-ui{background:#0B0B12;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:18px;
   transition:border-color .5s cubic-bezier(.16,1,.3,1)}
 .playo-ui__topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
-  font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#9090A8}
+  font:600 13px/1 "Manrope",system-ui,sans-serif;letter-spacing:.05em;color:#9090A8}
 .playo-ui__topo b{color:#EEEEF5;font-weight:500}
 .playo-ui__no-ar{display:inline-flex;align-items:center;gap:7px;color:#6C63FF}
 .playo-ui__no-ar:before{content:"";width:6px;height:6px;border-radius:50%;background:#6C63FF;
@@ -76,12 +76,12 @@
 .playo-telas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .playo-tela{aspect-ratio:16/10;border-radius:8px;background:#0E0E16;border:1px solid rgba(255,255,255,.07);
   display:flex;align-items:flex-end;padding:9px;transition:border-color .5s cubic-bezier(.16,1,.3,1),background .5s}
-.playo-tela span{font:500 9px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#5C5C72}
+.playo-tela span{font:600 11px/1 "Manrope",system-ui,sans-serif;letter-spacing:.05em;color:#5C5C72}
 .playo-tela--on{border-color:rgba(108,99,255,.22);background:#0F0D1D;box-shadow:0 0 24px rgba(108,99,255,.20)}
 .playo-tela--on span{color:#8B7FFF}
 .playo-ui__rodape{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;
   border-top:1px solid rgba(255,255,255,.07);
-  font:500 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;color:#5C5C72}
+  font:600 13px/1 "Manrope",system-ui,sans-serif;letter-spacing:.05em;color:#5C5C72}
 
 /* ---------- 3 · Onboarding RH — identidade SIMULADA ---------- */
 .marca--ob{background:#14100C;color:#F6EFE4;font-family:Manrope,system-ui,sans-serif}
@@ -100,20 +100,20 @@
 .ob-logo i:before{top:13px;width:18px}
 .ob-logo i:after{top:21px;width:11px}
 .ob-logo b{font:800 19px/1 Manrope,sans-serif;letter-spacing:-.03em;color:#F6EFE4}
-.ob-logo b em{display:block;margin-top:5px;font:400 9px/1 "DM Mono",ui-monospace,monospace;
-  letter-spacing:.24em;font-style:normal;color:#F0A03C}
+.ob-logo b em{display:block;margin-top:5px;font:500 11px/1 "Manrope",system-ui,sans-serif;
+  letter-spacing:.05em;font-style:normal;color:#F0A03C}
 /* o mock: a trilha de etapas */
 .ob-ui{background:#1C170F;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:22px}
 .ob-ui__topo{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;
-  font:400 11px/1 "DM Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#8A7C67}
+  font:500 13px/1 "Manrope",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#8A7C67}
 .ob-ui__topo b{font:800 15px/1 Manrope,sans-serif;letter-spacing:-.02em;color:#F6EFE4}
 .ob-etapa{display:flex;align-items:center;gap:14px;padding:15px 0;border-top:1px solid rgba(255,255,255,.07)}
 .ob-etapa i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
   font:700 11px/1 Manrope,sans-serif;border:1px solid rgba(240,160,60,.35);color:#F0A03C}
 .ob-etapa--ok i{background:#F0A03C;border-color:#F0A03C;color:#1A1206}
 .ob-etapa p{margin:0;font-size:14.5px;line-height:1.35;color:#F6EFE4}
-.ob-etapa small{margin-left:auto;flex:none;font:400 10px/1 "DM Mono",ui-monospace,monospace;
-  letter-spacing:.08em;text-transform:uppercase;color:#8A7C67}
+.ob-etapa small{margin-left:auto;flex:none;font:500 13px/1 "Manrope",system-ui,sans-serif;
+  letter-spacing:.05em;text-transform:uppercase;color:#8A7C67}
 .ob-etapa--ok small{color:#F0A03C}
 .ob-ui__barra{height:4px;border-radius:99px;background:rgba(255,255,255,.07);margin-top:18px;overflow:hidden}
 .ob-ui__barra i{display:block;height:100%;width:62%;border-radius:99px;background:#F0A03C}
