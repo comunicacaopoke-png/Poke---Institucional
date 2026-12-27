@@ -11,8 +11,8 @@
 .article-card.is-active .article-card__media img,.article-gallery__rail:not(.is-ready) .article-card:first-child .article-card__media img{filter:grayscale(0) saturate(.92) brightness(.83)}
 .article-card__content{display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:flex-start;min-width:max-content;padding:32px;opacity:0;transform:translateY(12px);transition:opacity .24s ease,transform .5s cubic-bezier(.22,1,.36,1)}
 .article-card.is-active .article-card__content,.article-gallery__rail:not(.is-ready) .article-card:first-child .article-card__content{opacity:1;transform:none}
-.article-card__category{max-height:0;margin:0;overflow:hidden;color:#fff;font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:max-height .35s ease,margin-bottom .35s ease,opacity .2s ease,transform .35s ease}
-.article-card h3{position:relative;display:-webkit-box;max-width:22ch;margin:0;padding-left:.45em;overflow:hidden;color:#fff;font-size:clamp(23px,2.15vw,32px);line-height:.96;letter-spacing:-.055em;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.article-card__category{max-height:0;margin:0;overflow:hidden;color:#fff;font:600 13px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:max-height .35s ease,margin-bottom .35s ease,opacity .2s ease,transform .35s ease}
+.article-card h3{position:relative;display:-webkit-box;max-width:22ch;margin:0;padding-left:.45em;overflow:hidden;color:#fff;font-size:clamp(23px,2.15vw,32px);line-height:1;letter-spacing:-.033em;-webkit-box-orient:vertical;-webkit-line-clamp:2}
 .article-card h3:before{position:absolute;top:.08em;bottom:.08em;left:0;width:.1em;border-radius:99px;background:#fff;content:""}
 .article-card__summary{max-width:38ch;max-height:0;margin:0;overflow:hidden;opacity:0;color:#fff;transform:translateY(12px);font:400 14px/1.45 var(--display);transition:max-height .4s ease,margin-top .4s ease,opacity .24s ease,transform .4s cubic-bezier(.22,1,.36,1)}
 .article-card__link{display:none}

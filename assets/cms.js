@@ -28,7 +28,7 @@
 
   const updateContact = site => {
     if (!site) return;
-    const location = [site.city, site.state].filter(Boolean).join(' — ') + (site.city || site.state ? ' / Brasil' : '');
+    const location = [site.city, site.state].filter(Boolean).join(', ');
     document.querySelectorAll('a[href^="mailto:"]').forEach(anchor => {
       if (!site.email) return;
       const suffix = anchor.textContent.includes('↗') ? ' ↗' : '';
@@ -41,7 +41,7 @@
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
       const nodes = [];
       while (walker.nextNode()) nodes.push(walker.currentNode);
-      nodes.filter(node => node.nodeValue.trim() === 'Curitiba — PR / Brasil').forEach(node => { node.nodeValue = location; });
+      nodes.filter(node => node.nodeValue.trim() === 'Curitiba, PR').forEach(node => { node.nodeValue = location; });
     }
     const form = document.querySelector('[data-contact-form]');
     if (form && site.contactFormEndpoint) form.dataset.endpoint = site.contactFormEndpoint;
