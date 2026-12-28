@@ -31,8 +31,9 @@
   .nav-links{display:none;position:absolute;top:72px;right:0;left:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--pad) 24px;background:#090909;border-bottom:1px solid var(--line)}
   .nav-links.is-open{display:flex}
   .nav-links a{padding:14px 0}
-  .nav-links a:after{bottom:8px;width:26px;right:auto}
-  .nav-links a:hover:after,.nav-links a[aria-current]:after{right:auto}
+  .nav-links a:after{display:none}
+  .nav-links a[aria-current]{color:var(--green);font-weight:700}
+  .nav-links a[aria-current]:after{display:block;right:auto;bottom:6px;width:26px}
 }
 
 /* ---------- Rodapé ---------- */

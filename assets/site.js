@@ -94,93 +94,6 @@
       updateScroll();
     });
   }
-  const mainContent = document.querySelector('main');
-  const firstContentBlock = mainContent?.firstElementChild;
-  const isHomeHero = firstContentBlock?.classList.contains('hero');
-
-  if (!prefersReducedMotion && mainContent && !isHomeHero && !document.body.classList.contains('a-poke-story')) {
-    const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-    const header = document.querySelector('.site-header');
-    const firstShell = firstContentBlock?.querySelector('.shell');
-    const entryPieces = firstShell ? [...firstShell.children].slice(0, 5) : [];
-
-    if (navigationType !== 'back_forward') {
-      requestAnimationFrame(() => {
-        header?.animate?.([
-          { opacity: 0, transform: 'translate3d(0,-15px,0)' },
-          { opacity: 1, transform: 'none' }
-        ], { duration: 440, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' });
-        entryPieces.forEach((element, index) => element.animate?.([
-          { opacity: 0, transform: 'translate3d(0,30px,0) scale(.985)' },
-          { opacity: .96, transform: 'translate3d(0,-3px,0) scale(1.002)', offset: .82 },
-          { opacity: 1, transform: 'none' }
-        ], { duration: 720, delay: 90 + index * 95, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'both' }));
-      });
-    }
-
-    const motionObserver = 'IntersectionObserver' in window
-      ? new IntersectionObserver((entries, observer) => entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }), { threshold: .02, rootMargin: '0px 0px 7% 0px' })
-      : null;
-
-    const prepareScrollStage = (stage, stageIndex) => {
-      if (stage.hidden || stage === firstContentBlock) return;
-      stage.classList.add('scroll-stage');
-      const frame = stage.querySelector(':scope > .shell') || stage;
-      const pieces = new Set();
-      const add = (element, motion = 'rise') => {
-        if (!element || pieces.has(element)) return;
-        pieces.add(element);
-        element.classList.add('scroll-piece');
-        element.dataset.scrollMotion = motion;
-        element.style.setProperty('--scroll-delay', `${Math.min(pieces.size - 1, 7) * 86}ms`);
-      };
-      const addAll = (selector, motion) => frame.querySelectorAll(selector).forEach(element => add(element, motion));
-
-      if (stage.classList.contains('article-body')) {
-        [...stage.children].filter(element => element.matches('p,h2,h3,.pullquote,figure,img,ul,ol')).forEach((element, index) => {
-          add(element, element.matches('figure,img') ? 'zoom' : index % 3 === 1 ? 'left' : 'rise');
-        });
-      } else if (stage.classList.contains('service-block')) {
-        addAll(':scope > .service-block__media', stageIndex % 2 ? 'left' : 'right');
-        addAll(':scope > .service-block__copy', 'rise');
-      } else {
-        addAll(':scope > .section-heading', 'rise');
-        addAll(':scope > .split > .split__media,:scope > .split > .gallery,:scope > .split > figure', stageIndex % 2 ? 'left' : 'right');
-        addAll(':scope > .split > :not(.split__media):not(.gallery):not(figure)', 'rise');
-        addAll(':scope > .contact-layout > *', 'rise');
-        addAll(':scope > .insights-feature > *', 'rise');
-        addAll(':scope > .principles > .principle', 'rise');
-        addAll(':scope > .editorial-list > .editorial,:scope > .article-list > .article-row', 'rise');
-        addAll(':scope > .gallery > img', 'zoom');
-        addAll(':scope > .portfolio-grid > .portfolio-card,:scope > .projects-grid > .project-tile', 'zoom');
-        addAll(':scope > .filters,:scope > .prose.small,:scope > .article-gallery__rail', 'rise');
-
-        if (!pieces.size) {
-          [...frame.children].filter(element => !element.hidden).forEach((element, index) => {
-            const motion = element.matches('.split__media,.service-block__media,.gallery,img,figure')
-              ? 'zoom'
-              : index % 3 === 1 ? 'left' : 'rise';
-            add(element, motion);
-          });
-        }
-      }
-
-      if (!stage.dataset.scrollStageReady) {
-        stage.dataset.scrollStageReady = 'true';
-        if (motionObserver) motionObserver.observe(stage);
-        else stage.classList.add('is-visible');
-      }
-    };
-
-    const prepareScrollStages = () => [...mainContent.children].forEach(prepareScrollStage);
-    prepareScrollStages();
-    window.addEventListener('poke:content-ready', prepareScrollStages);
-  }
-
   if (!prefersReducedMotion) {
     document.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -229,20 +142,6 @@
   };
   initializeArticleGalleries();
   window.addEventListener('poke:content-ready', initializeArticleGalleries);
-
-  /* Projetos da home: o primeiro clique abre a barra, o segundo leva ao projeto. */
-  document.querySelectorAll('[data-barras]').forEach(group => {
-    const bars = [...group.querySelectorAll('.barra')];
-    const open = bar => bars.forEach(item => item.classList.toggle('is-active', item === bar));
-    bars.forEach(bar => {
-      bar.addEventListener('click', event => {
-        if (bar.classList.contains('is-active') || event.metaKey || event.ctrlKey) return;
-        event.preventDefault();
-        open(bar);
-      });
-      bar.addEventListener('keyup', event => { if (event.key === 'Tab') open(bar); });
-    });
-  });
 
   const filters = document.querySelectorAll('[data-project-filter]');
   filters.forEach(filter => filter.addEventListener('click', () => {
@@ -415,17 +314,18 @@
     });
   }
 
-  // Voltar: retorna para onde a pessoa estava; sem histórico no site, usa o link.
+  // Voltar: sai do projeto de uma vez, para a página de onde a pessoa entrou nele.
+  // Passar de um projeto para o próximo não muda esse destino.
+  const ehCaso = caminho => /^\/projetos\/[^/]+\//.test(caminho);
+  let veioDe = null;
+  try { const origem = new URL(document.referrer); if (origem.origin === location.origin) veioDe = origem; } catch (error) { veioDe = null; }
+  if (ehCaso(location.pathname) && !(veioDe && ehCaso(veioDe.pathname))) {
+    const secao = veioDe && (['/', '/solucoes/'].includes(veioDe.pathname) ? '#trabalhos' : veioDe.pathname.startsWith('/solucoes/') ? '#feitos' : '');
+    try { veioDe ? sessionStorage.setItem('poke.voltar', veioDe.pathname + secao) : sessionStorage.removeItem('poke.voltar'); } catch (error) { /* sem armazenamento, vale o link */ }
+  }
   document.querySelectorAll('[data-voltar]').forEach(link => {
-    link.dataset.noPageTransition = '';
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-      let interno = false;
-      try { interno = new URL(document.referrer).origin === location.origin && history.length > 1; } catch (error) { interno = false; }
-      if (!interno) return;
-      event.preventDefault();
-      history.back();
-    });
+    if (!ehCaso(location.pathname)) return;
+    try { link.href = sessionStorage.getItem('poke.voltar') || link.getAttribute('href'); } catch (error) { /* fica o link do HTML */ }
   });
 
   // Produtos: o cartão abre no lugar, sem sair da página.

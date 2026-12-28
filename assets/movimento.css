@@ -1,0 +1,77 @@
+/* QUEBRA DE LINHA: regra única do site. Texto curto divide as linhas por igual,
+   nunca sobra um pedaço sozinho embaixo. */
+:is(h1,h2,h3,h4,p,li,summary,label,legend,figcaption,blockquote,small,dd,dt,strong,b,.hero-copy,.frase,.eyebrow,.proj__t,.barra__t>span,.barra__r){text-wrap:balance}
+
+/* MOVIMENTO: os elementos só ficam escondidos quando o movimento.js está rodando. */
+mv-w{display:inline-block}
+.poke-story__title h1 span{text-decoration:none!important}
+.mv-pre,.mv-pre-w mv-w{opacity:0}
+.mv-corta{overflow:hidden}
+.serv__abre{overflow:hidden}
+
+/* PROJETOS DA HOME: abre e fecha devagar, um por vez */
+.barra{--t:1.15s;--e:cubic-bezier(.65,0,.3,1);transition:flex-grow var(--t) var(--e)}
+.barra:before{content:"";position:absolute;z-index:1;inset:0;opacity:0;transition:opacity var(--t) var(--e);background:linear-gradient(90deg,rgb(var(--c) / .9),rgb(var(--c) / .62) 32%,rgb(var(--c) / 0) 58%)}
+.barra:after,.barra.is-active:after{z-index:1;transition:opacity var(--t) var(--e);background:linear-gradient(0deg,rgb(var(--c) / .94) 12%,rgb(var(--c) / 0) 52%)}
+.barra.is-active:before{opacity:1}.barra.is-active:after{opacity:0}
+.barra__r,.barra__t{z-index:2}
+.barra img{transform:scale(1.12);transition:transform 1.7s cubic-bezier(.2,.7,.2,1),height var(--t) var(--e)}.barra.is-active img{transform:none}
+.barra__r{transition:opacity .5s .65s}.barra.is-active .barra__r{transition:opacity .35s}
+.barra__t,.barra.is-active .barra__t{transition:none;opacity:1}.barra__t{visibility:hidden;transition:visibility 0s .5s}.barra.is-active .barra__t{visibility:visible}
+.barra__t>*{opacity:0;filter:blur(6px);transform:translateY(8px);transition:opacity .4s,filter .4s,transform .4s}
+.barra.is-active .barra__t>*{opacity:1;filter:none;transform:none;transition:opacity .8s var(--d),filter .8s var(--d),transform .9s cubic-bezier(.3,1.5,.5,1) var(--d)}
+.barra__t>*{--d:.55s}.barra__t>:nth-child(2){--d:.7s}.barra__t>:nth-child(3){--d:.85s}
+@media(max-width:1100px){
+.barra{transition:height var(--t) var(--e)}
+.barra:before{background:linear-gradient(90deg,rgb(var(--c) / .9),rgb(var(--c) / .55) 34%,rgb(var(--c) / 0) 60%)}
+.barra:after,.barra.is-active:after{background:linear-gradient(90deg,rgb(var(--c) / .94) 12%,rgb(var(--c) / 0) 66%)}
+}
+@media(max-width:600px){.barra:before{background:linear-gradient(0deg,rgb(var(--c)) 39%,rgb(var(--c) / 0) 60%)}}
+
+/* SOBRE NÓS: a história presa na tela, conduzida pela rolagem */
+.mv-story{position:relative;height:460svh}
+.mv-story .poke-story__pin,.mv-lista .poke-principles-story__pin,.mv-fecho .poke-closing-story__pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.mv-story .poke-story__pin>*{position:absolute;inset:0;min-height:0;padding-block:110px 40px}
+.mv-story .poke-story__hero{z-index:1;padding-bottom:clamp(44px,6vw,90px)}
+.mv-story .poke-story__problem{z-index:2;display:flex;align-items:center;background:#f7f7f2}
+.mv-story .poke-story__question{z-index:3;display:flex;align-items:center}
+.mv-story .poke-story__media{max-height:66svh}.mv-story .poke-story__media img{height:100%}
+.mv-story .poke-story__question h2{font-size:clamp(46px,min(8.6vw,14.5svh),138px)}
+.mv-story .poke-story__title h1{font-size:clamp(34px,min(8.4vw,15svh),136px)}
+.mv-lista{position:relative;height:300svh;padding:0}.mv-lista .poke-principles-story__pin{display:flex;align-items:center;padding-top:72px}
+.mv-lista .poke-principles-story__heading{margin-bottom:clamp(20px,4svh,56px)}.mv-lista .principle{padding-block:clamp(14px,2.6svh,30px)}
+.mv-lista .poke-principles-story__heading h2{font-size:clamp(34px,min(5.6vw,10svh),90px)}
+.mv-fecho{position:relative;height:210svh;padding:0}.mv-fecho .poke-closing-story__pin{display:flex;align-items:center;padding-top:72px}
+.poke-story__pin .shell,.poke-principles-story__pin .shell,.poke-closing-story__pin .shell{width:100%}
+@media(max-width:850px){
+.mv-story{height:400svh}.mv-story .poke-story__pin>*{padding-block:92px 28px}
+.mv-story .poke-story__title h1{font-size:clamp(34px,11vw,58px)}
+.mv-story .poke-story__media{aspect-ratio:auto;height:30svh}.mv-story .poke-story__problem-grid{gap:20px}
+.mv-story .poke-story__copy h2{margin:10px 0 14px;font-size:clamp(32px,9vw,46px)}.mv-story .poke-story__copy.prose{font-size:clamp(16px,4.3vw,19px);line-height:1.42}.mv-story .poke-story__copy p{margin:0 0 10px}
+.mv-story .poke-story__question h2{font-size:clamp(42px,13vw,76px)}
+}
+
+@media(prefers-reduced-motion:reduce){.barra,.barra *,.barra:before,.barra:after{transition:none!important}}
+@media(max-width:560px){.article-title{font-size:clamp(30px,9.6vw,54px)!important;line-height:1.02!important}}
+
+/* ETIQUETAS: as linhas se dividem por igual, nunca 6 em cima e 1 embaixo */
+.fatos .shell,.service-block__terms,.chips{display:block;text-wrap:balance}.fatos .shell{text-align:center;padding-block:17px}
+.fatos span,.service-block__terms span,.chips label{display:inline-block;margin:5px}
+.service-block__terms{margin-inline:-5px}.chips{margin:-5px}
+
+/* O QUE JÁ FIZEMOS, por tipo de trabalho */
+.feitos{padding:clamp(60px,7vw,116px) 0;background:#0d0d0c;color:#fff;scroll-margin-top:60px}
+.feitos h2{margin:0 0 clamp(26px,3.4vw,54px);font-size:clamp(34px,4.6vw,74px);line-height:1.02;letter-spacing:-.035em}
+.feitos__g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(26px,2.6vw,42px) clamp(14px,1.5vw,24px)}
+.obra{grid-column:span 2}.feitos__g--4 .obra,.feitos__g--5 .obra:nth-child(-n+2){grid-column:span 3}
+.obra__foto{display:block;overflow:hidden;aspect-ratio:16/10;border-radius:18px;background:#191816}.obra__foto img{width:100%;height:100%;object-fit:cover}
+.obra__foto--marca,.marcas>span{display:grid;place-items:center}
+.obra__foto--marca img{width:52%;height:auto;max-height:62%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.obra:hover .obra__foto--marca img{transform:scale(1.07)}
+.cor-fortes{background:#9a5f2b}.cor-shine{background:#2b1b12}.cor-seven{background:#042f40}
+.cor-ping{background:radial-gradient(120% 120% at 25% 15%,#0b4bb3,#061226 70%)}.cor-playo{background:radial-gradient(120% 120% at 78% 15%,#33246f,#0c0820 70%)}
+.obra__t{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:15px;font-size:clamp(17px,1.2vw,19px);line-height:1.35;color:#c9c9c2}.obra__t b{display:block;font-size:clamp(19px,1.5vw,24px);color:#fff}
+.obra__t svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.obra:hover svg{transform:translateX(6px)}
+.service-block__media.marcas{display:grid;grid-template:1.25fr 1fr 1fr/1fr 1fr;background:none!important}.marcas>span:first-child{grid-column:span 2}.marcas img{width:54%;height:auto;max-height:64%;object-fit:contain}.marcas>span:first-child img{width:44%}
+.marcas>span{min-height:0;overflow:hidden}
+@media(max-width:700px){.feitos__g{grid-template-columns:minmax(0,1fr)}.feitos__g .obra.obra{grid-column:auto}.service-block__media.marcas{aspect-ratio:1/1}}
+@media(max-width:400px){.fatos span{padding:8px 12px;font-size:14px;margin:4px 3px}.chips label{margin:4px 3px}.chips span{padding:12px 13px;font-size:15px}}

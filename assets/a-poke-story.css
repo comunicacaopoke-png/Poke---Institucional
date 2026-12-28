@@ -15,9 +15,3 @@
 .poke-principles-story .principle{grid-template-columns:.75fr 1.25fr}.poke-principles-story .principle span{display:none}.poke-principles-story .principle p{grid-column:auto;font-size:clamp(18px,1.4vw,21px);line-height:1.5}
 .poke-closing-story{padding:clamp(90px,12vw,180px) 0;background:#070707;color:#f7f7f2}.poke-closing-story .nav-cta{display:inline-flex;margin-top:44px}.poke-story__mobile-break{display:none}
 @media(max-width:850px){.poke-story__mobile-break{display:block}.poke-story__hero{min-height:min(560px,72svh)}.poke-story__hero-grid,.poke-story__problem-grid,.poke-principles-story__heading,.poke-principles-story .principle{grid-template-columns:minmax(0,1fr);gap:26px}.poke-principles-story .principle{gap:8px}.poke-story__media{aspect-ratio:1/1}}
-/* O movimento acompanha a rolagem no próprio navegador, sem prender a página. */
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-@keyframes sobe{from{opacity:0;transform:translateY(56px)}}@keyframes desliza{from{transform:translateY(-13%)}to{transform:none}}@keyframes sai{to{opacity:.15;transform:translateY(-60px)}}
-.poke-story__title,.poke-story__lead{animation:sai linear both;animation-timeline:view();animation-range:exit 10% exit 95%}
-.poke-story__media img{animation:desliza linear both;animation-timeline:view()}
-.poke-story__copy>*,.poke-story__question .shell>*,.poke-principles-story__heading,.principle,.poke-closing-story .shell>*{animation:sobe cubic-bezier(.2,.7,.2,1) both;animation-timeline:view();animation-range:entry 0% entry 90%}}}
