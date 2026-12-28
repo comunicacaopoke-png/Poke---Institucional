@@ -46,8 +46,8 @@
     .eyebrow{font:600 13px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--green)}
     .mono{font-family:var(--mono)}
     .muted{color:var(--muted)}
-    .site-header{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(2,8,11,.96);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
-    .site-header.scrolled{background:rgba(2,8,11,.96);border-bottom:1px solid rgba(255,255,255,.06)}
+    .site-header{position:fixed;inset:0 0 auto 0;z-index:60;background:#000;border-bottom:1px solid rgba(255,255,255,.06)}
+    .site-header.scrolled{background:#000;border-bottom:1px solid rgba(255,255,255,.06)}
     .nav{height:86px;display:flex;align-items:center;justify-content:space-between;gap:32px}
     .brand img{height:28px;width:auto}
     .nav-links{display:flex;align-items:center;gap:28px;font:400 13px/1 var(--mono);color:#d6d6d0}
@@ -76,7 +76,7 @@
       background:radial-gradient(circle calc(var(--lr)*1.05) at var(--lx) var(--ly),rgba(255,247,219,.22) 0%,rgba(213,255,0,.11) 32%,rgba(120,160,60,.05) 56%,transparent 78%)}
     .hero-stage.is-live .beam{opacity:1}
     .hero-vignette{position:absolute;z-index:8;inset:0;pointer-events:none;
-      background:linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 16%),linear-gradient(90deg,rgba(1,4,10,.8) 0%,rgba(1,4,10,.52) 28%,rgba(1,4,10,.16) 54%,transparent 78%),linear-gradient(0deg,rgba(0,0,0,.34) 0%,transparent 43%)}
+      background:linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 16%),linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.52) 28%,rgba(0,0,0,.16) 54%,transparent 78%),linear-gradient(0deg,rgba(0,0,0,.34) 0%,transparent 43%)}
     .hero-grain{display:none}
     /* a lanterna no lugar do cursor */
     .torch{position:fixed;z-index:40;left:0;top:0;width:24px;height:24px;margin:-12px 0 0 -12px;border:1px solid rgba(213,255,0,.7);border-radius:50%;pointer-events:none;opacity:0;transition:opacity .3s ease;box-shadow:0 0 22px rgba(213,255,0,.35)}
@@ -301,6 +301,7 @@
 
   <section class="services" id="servicos"><div class="shell faz"><h2>O que a gente faz</h2><div><details class="serv" name="servicos"><summary>Sites<span class="mais" aria-hidden="true"></span></summary><p>Site da empresa, página de venda ou portal. Abre rápido, funciona bem no celular e você mesmo troca textos e fotos.</p></details><details class="serv" name="servicos"><summary>Sistemas e automações<span class="mais" aria-hidden="true"></span></summary><p>Uma ferramenta feita para a sua equipe, no lugar da planilha e do controle no WhatsApp.</p></details><details class="serv" name="servicos"><summary>Aplicativos e plataformas<span class="mais" aria-hidden="true"></span></summary><p>Da primeira versão, para testar a ideia, até o produto completo.</p></details><details class="serv" name="servicos"><summary>Marca e comunicação<span class="mais" aria-hidden="true"></span></summary><p>Nome, logotipo, identidade visual e tudo o que a empresa usa no dia a dia, da camiseta ao Instagram.</p></details></div></div></section>
 <section class="projs projs--home" id="trabalhos"><div class="shell"><h2>Projetos</h2><div class="barras" data-barras><a class="barra is-active" href="/projetos/fortes/" aria-label="Uma marca que virou aplicativo. Identidade, site e gestão no mesmo projeto. Ver projeto"><img src="/assets/trabalhos/barra-fortes.webp" alt="" width="1800" height="600" loading="lazy"><span class="barra__r" aria-hidden="true">Marca e aplicativo</span><span class="barra__t" aria-hidden="true"><strong>Uma marca que virou aplicativo</strong><span>Identidade, site e gestão no mesmo projeto.</span><em>Ver projeto<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a class="barra" href="/projetos/seven-writing/" aria-label="Plataforma editorial sob medida. Identidade visual, site e painel. Ver projeto"><img src="/assets/trabalhos/barra-seven.webp" alt="" width="1800" height="600" loading="lazy"><span class="barra__r" aria-hidden="true">Plataforma editorial</span><span class="barra__t" aria-hidden="true"><strong>Plataforma editorial sob medida</strong><span>Identidade visual, site e painel.</span><em>Ver projeto<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a class="barra" href="/projetos/shine/" aria-label="Site completo, do pedido ao pagamento. Com painel próprio para a equipe. Ver projeto"><img src="/assets/trabalhos/barra-shine.webp" alt="" width="1800" height="600" loading="lazy"><span class="barra__r" aria-hidden="true">Site e painel</span><span class="barra__t" aria-hidden="true"><strong>Site completo, do pedido ao pagamento</strong><span>Com painel próprio para a equipe.</span><em>Ver projeto<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a class="barra" href="/projetos/maura-brandao/" aria-label="Sistema de gestão com webapp para o usuário. Conteúdo, equipes e gamificação no mesmo lugar. Ver projeto"><img src="/assets/trabalhos/barra-maura.webp" alt="" width="1800" height="600" loading="lazy"><span class="barra__r" aria-hidden="true">Sistema de gestão</span><span class="barra__t" aria-hidden="true"><strong>Sistema de gestão com webapp para o usuário</strong><span>Conteúdo, equipes e gamificação no mesmo lugar.</span><em>Ver projeto<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a></div></div></section>
+<section class="projs projs--home projs--prod" id="produtos-poke"><div class="shell"><h2>Produtos nossos</h2><div class="barras" data-barras><a class="barra barra--ping is-active" href="/produtos/ping/" aria-label="PING. Lembretes que aparecem no navegador. Uma extensão do Chrome. Ver produto"><img src="/assets/trabalhos/barra-ping.webp" alt="" width="1800" height="600" loading="lazy"><span class="barra__r" aria-hidden="true">PING</span><span class="barra__t" aria-hidden="true"><strong>Lembretes que aparecem no navegador</strong><span>Uma extensão do Chrome.</span><em>Ver o PING<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a class="barra barra--playo" href="/produtos/#playo" aria-label="Play.o. As TVs de todas as lojas em um lugar só. Para redes e franquias. Em desenvolvimento. Ver produto"><img src="/assets/trabalhos/barra-playo.webp" alt="" width="1800" height="600" loading="lazy"><span class="barra__r" aria-hidden="true">Play.o</span><span class="barra__t" aria-hidden="true"><strong>As TVs de todas as lojas em um lugar só</strong><span>Para redes e franquias. Em desenvolvimento.</span><em>Ver o Play.o<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a><a class="barra barra--onboarding" href="/produtos/#onboarding" aria-label="Onboarding. A chegada de novos funcionários, etapa por etapa. Para equipes de RH. Em desenvolvimento. Ver produto"><img src="/assets/trabalhos/barra-onboarding.webp" alt="" width="1800" height="600" loading="lazy"><span class="barra__r" aria-hidden="true">Onboarding</span><span class="barra__t" aria-hidden="true"><strong>A chegada de novos funcionários, etapa por etapa</strong><span>Para equipes de RH. Em desenvolvimento.</span><em>Ver o Onboarding<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></em></span></a></div></div></section>
 <section class="manifesto">
     <div class="shell manifesto-grid">
       <div><span class="eyebrow">Nosso jeito</span></div>
@@ -310,6 +311,9 @@
         
       </div>
     </div>
+  </section>
+    <section class="cta">
+    <div class="shell"><span class="eyebrow">Vamos conversar</span><h2>Tem alguma coisa <br>que poderia <br><span>funcionar melhor?</span></h2><p>Conte o que você precisa, do seu jeito. A gente estuda o caso e responde por&nbsp;e-mail.</p><div class="cta-actions"><a class="nav-cta" href="/contato/">Fale com a gente <span>↗</span></a><a class="button--whatsapp" data-whatsapp-link href="/contato/" hidden>Chamar no WhatsApp</a></div></div>
   </section>
 
   <section class="newsletter" id="newsletter" aria-labelledby="newsletter-titulo">
@@ -330,9 +334,6 @@
         </form>
       </div>
     </section>
-    <section class="cta">
-    <div class="shell"><span class="eyebrow">Vamos conversar</span><h2>Tem alguma coisa <br>que poderia <br><span>funcionar melhor?</span></h2><p>Conte o que você precisa, do seu jeito. A gente estuda o caso e responde por&nbsp;e-mail.</p><div class="cta-actions"><a class="nav-cta" href="/contato/">Fale com a gente <span>↗</span></a><a class="button--whatsapp" data-whatsapp-link href="/contato/" hidden>Chamar no WhatsApp</a></div></div>
-  </section>
 </main>
 
 <footer class="footer"><div class="shell"><a class="footer-marca" href="/" aria-label="POKE, página inicial"><img src="/assets/poke-p-oficial.png" alt="" width="2048" height="2048" loading="lazy"></a><nav class="footer-links" aria-label="Rodapé"><a href="/a-poke/">Sobre nós</a><a href="/solucoes/">Soluções</a><a href="/produtos/">Produtos</a><a href="/insights/">Insights</a><a href="/privacidade/">Privacidade</a></nav><p class="footer-contato"><a href="mailto:contato@pokecomunicacao.com.br">contato@pokecomunicacao.com.br</a><a href="/contato/" data-whatsapp-link hidden>WhatsApp</a><span>Curitiba, PR © 2026</span></p></div></footer>
