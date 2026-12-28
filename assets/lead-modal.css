@@ -1,11 +1,16 @@
 /* Pop-up "Comece um projeto" e botão flutuante. Carregado em todas as páginas
    junto com o lead-modal.js. Usa as variáveis de cor e fonte já definidas no :root. */
 
-.lead-fab{position:fixed;z-index:80;right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);display:inline-flex;align-items:center;gap:10px;padding:16px 20px;border:0;border-radius:999px;background:var(--green,#d5ff00);color:#060606;font:600 13px/1 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 12px 34px rgba(0,0,0,.35);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,background .2s ease,visibility .3s}
+/* O botão que acompanha a página nunca é verde, para não se misturar com os botões
+   do conteúdo: branco sobre fundo escuro, preto sobre fundo claro. --sobe levanta o
+   botão quando o rodapé aparece; .is-recuado o esconde em cima de outro botão. */
+.lead-fab{position:fixed;z-index:45;right:clamp(20px,2.4vw,32px);bottom:calc(clamp(26px,2.6vw,36px) + env(safe-area-inset-bottom,0px) + var(--sobe,0px));display:inline-flex;align-items:center;gap:10px;padding:16px 20px;border:0;border-radius:999px;background:#fff;color:#0a0a0a;font:600 13px/1 var(--mono,monospace);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.4);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(18px);pointer-events:none;transition:opacity .3s ease,transform .3s ease,background .35s ease,color .35s ease,visibility .3s}
 .lead-fab.is-visible{opacity:1;visibility:visible;transform:none;pointer-events:auto}
-.lead-fab:hover{background:#e1ff41;transform:translateY(-2px)}
-.lead-fab:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.lead-fab__dot{width:8px;height:8px;border-radius:50%;background:#000;animation:lead-pulse 2s ease-in-out infinite}
+.lead-fab.is-escuro{background:#0a0a0a;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.lead-fab.is-recuado{opacity:0;visibility:hidden;transform:translateY(12px);pointer-events:none}
+.lead-fab:hover{transform:translateY(-2px)}
+.lead-fab:focus-visible{outline:3px solid #7a9400;outline-offset:4px}
+.lead-fab__dot{width:8px;height:8px;border-radius:50%;background:currentColor;animation:lead-pulse 2s ease-in-out infinite}
 @keyframes lead-pulse{50%{opacity:.25}}
 /* Sai do caminho enquanto o aviso de métricas estiver aberto. */
 body:has(> .consent) .lead-fab{opacity:0;visibility:hidden;pointer-events:none}

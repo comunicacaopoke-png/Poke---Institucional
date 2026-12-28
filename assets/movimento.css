@@ -156,3 +156,52 @@ mv-w{display:inline-block}
 .mv-story .poke-story__copy.prose{font-size:16px}.mv-story .poke-story__copy h2{font-size:clamp(28px,8vw,40px);margin:8px 0 10px}
 .fecho-fotos{margin-top:18px}.fecho-fotos a{aspect-ratio:1/.6}
 }
+
+/* CELULAR: uma margem lateral e uma escala de letra para o site todo.
+   Marca, menu, textos, sinais de mais e rodapé encostam na mesma linha. */
+@media(max-width:850px){
+:root{--pad:clamp(28px,8.8vw,72px);--t1:clamp(30px,9vw,62px);--t2:clamp(27px,8vw,54px);--tp:clamp(16px,4.4vw,20px)}
+.site-header .brand img{margin-left:-8px}.menu-btn{padding:12px 0 12px 16px}
+.footer-marca img{margin-left:-9px}.footer{padding:30px 0 34px}.footer .shell{gap:16px 12px}
+
+.hero h1{font-size:clamp(42px,13vw,104px)!important}
+.hero-copy{font-size:clamp(18px,5vw,30px)!important;line-height:1.38!important}
+.hero-content{padding-bottom:44px!important}
+.services{padding:44px 0 64px!important}.faz{gap:16px}
+
+.page-hero h1,.poke-story__title h1,.mv-story .poke-story__title h1,.forma h1,.pg-ping h1,.capa h1,.article-title{font-size:var(--t1)!important;line-height:1.02}
+.services .faz h2,.projs h2,.casos h2.tit,.feitos h2,.manifesto h2,.cta h2,.quero h2,.bl h2,.item h2,.pg-ping h2,.statement h2,.section-heading h2,.service-block .service-block__copy h2,.newsletter__copy h2,.poke-story__copy h2,.mv-story .poke-story__copy h2,.poke-principles-story__heading h2,.mv-lista .poke-principles-story__heading h2,.product-ping h2,.lab h2,.display,.article-body h2{font-size:var(--t2)!important;line-height:1.08}
+.poke-closing-story h2{font-size:clamp(32px,9.8vw,68px)}
+.mv-story .poke-story__question h2,.poke-story__question h2{font-size:clamp(34px,min(12vw,7svh),84px)}
+.poke-story__perguntas li{font-size:clamp(19px,5.2vw,28px)}
+.faz .serv summary{padding:20px 0;font-size:clamp(19px,5.4vw,30px)}
+.poke-principles-story .principle h3,.prox b{font-size:clamp(22px,6vw,34px)}
+.manifesto{padding:64px 0!important}.manifesto h2{margin-bottom:18px!important}
+.manifesto-copy{font-size:clamp(17px,4.7vw,24px);line-height:1.45}
+.page-hero__lead,.capa p,.bl p,.cta p,.service-block p,.poke-story__lead,.poke-principles-story .principle p,.article-body p{font-size:var(--tp)!important;line-height:1.5}
+.article-body .pullquote{font-size:clamp(22px,6vw,34px)!important;line-height:1.2}
+.barra__t strong{font-size:21px}.barra__r{font-size:18px}
+.newsletter__form button,.quero__bot{font-size:15px}.quero__bot{padding:17px 24px}
+
+.page-hero--image{min-height:0!important;padding:190px 0 60px!important}
+.page-hero--image .page-hero__grid{gap:0}.page-hero--image .page-hero__lead{margin-top:16px}
+}
+
+/* "Antes de construir": fundo claro */
+.manifesto{background:var(--white)}
+@media(max-width:850px){
+.footer-marca img{width:34px;max-width:none;margin-left:-8px}
+.article-body{width:calc(100% - 2*var(--pad))!important;padding-block:48px 64px!important}
+.article-header{padding:64px 0 44px!important}
+.section .principle{grid-template-columns:minmax(0,1fr);gap:8px;padding:22px 0}.section .principle p{grid-column:auto;margin:0}.section .principle>span:empty{display:none}
+.section{padding:64px 0}
+.section-heading p{margin-top:14px;line-height:1.5}
+.statement{padding:64px 0}
+.newsletter__status:empty{display:none}
+.bento{padding-bottom:24px}
+}
+@media(max-width:560px){.bento__grade .prod:not(.aberto),.bento__grade .prod{grid-column:1/-1!important}.prod:not(.prod--ping) .abre{min-height:180px}}
+@media(max-width:850px){.lab{min-height:0;padding:40px 0 64px}}
+@media(max-width:850px){.lead-fab{right:var(--pad)}}
+@media(max-width:850px){.forma a[href^="mailto"]{font-size:clamp(15px,4.4vw,18px)!important}}
+@media(max-width:850px) and (min-height:761px){.mv-story .poke-story__question h2{font-size:clamp(34px,min(13.4vw,7.6svh),92px)}.poke-story__perguntas li{padding:22px 0}.fecho-fotos a{aspect-ratio:1/.95}.poke-closing-story h2{font-size:clamp(32px,10.4vw,72px)}}

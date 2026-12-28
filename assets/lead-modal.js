@@ -137,7 +137,42 @@
   fab.dataset.leadSource = 'Botão flutuante';
   fab.innerHTML = '<span class="lead-fab__dot" aria-hidden="true"></span>Comece um projeto';
   document.body.append(fab);
-  const toggleFab = () => fab.classList.toggle('is-visible', window.scrollY > 320);
-  window.addEventListener('scroll', toggleFab, { passive: true });
-  toggleFab();
+
+  const footer = document.querySelector('.footer');
+  // Botões e campos do conteúdo: se o flutuante cair em cima de um deles, recua.
+  const vizinhos = [...document.querySelectorAll('main :is(button:not(.abre),input,textarea,.nav-cta,.button,.button--whatsapp,.quero__bot,.prox,.prod__bot)')];
+  const fundoClaro = (x, y) => {
+    let el = document.elementsFromPoint(x, y).find(e => !fab.contains(e));
+    for (; el; el = el.parentElement) {
+      const c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if (c && (c.length < 4 || +c[3] > .6)) return (+c[0] * 3 + +c[1] * 6 + +c[2]) / 10 > 140;
+    }
+    return false;
+  };
+  let quadro = 0;
+  const ajustar = () => {
+    quadro = 0;
+    fab.classList.toggle('is-visible', window.scrollY > 320);
+    if (window.scrollY <= 320) return;
+    const sobe = footer ? Math.max(0, window.innerHeight - footer.getBoundingClientRect().top) : 0;
+    fab.style.setProperty('--sobe', `${Math.round(sobe)}px`);
+    // Conta com offset* para não medir o botão no meio da animação dele.
+    const w = fab.offsetWidth, h = fab.offsetHeight, l = fab.offsetLeft, t = fab.offsetTop;
+    const folga = 10;
+    fab.classList.toggle('is-recuado', vizinhos.some(v => {
+      const r = v.getBoundingClientRect();
+      return r.width && r.right > l - folga && r.left < l + w + folga && r.bottom > t - folga && r.top < t + h + folga;
+    }));
+    fab.classList.toggle('is-escuro', fundoClaro(l + w / 2, t + h / 2));
+  };
+  // Confere de novo quando a rolagem para, porque o conteúdo ainda pode estar entrando.
+  let depois = 0;
+  const pedir = () => {
+    quadro ||= requestAnimationFrame(ajustar);
+    clearTimeout(depois);
+    depois = setTimeout(() => { ajustar(); depois = setTimeout(ajustar, 900); }, 400);
+  };
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  ajustar();
 })();
