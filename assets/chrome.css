@@ -8,7 +8,7 @@
 [hidden]{display:none!important}
 
 /* ---------- Cabeçalho ---------- */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(7,7,7,.97);border-bottom:1px solid rgba(255,255,255,.08)}
+.site-header{position:sticky;top:0;z-index:50;background:#000;border-bottom:1px solid rgba(255,255,255,.08)}
 .site-header .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:26px}
 .site-header .brand{display:inline-flex;align-items:center}
 .site-header .brand img{height:26px;width:auto;display:block}
@@ -28,7 +28,7 @@
   .nav-cta{display:inline-flex}
   .site-header .nav-cta{display:none}
   .menu-btn{display:block;order:3}
-  .nav-links{display:none;position:absolute;top:72px;right:0;left:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--pad) 24px;background:#090909;border-bottom:1px solid var(--line)}
+  .nav-links{display:none;position:absolute;top:72px;right:0;left:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--pad) 24px;background:#000;border-bottom:1px solid var(--line)}
   .nav-links.is-open{display:flex}
   .nav-links a{padding:14px 0}
   .nav-links a:after{display:none}
@@ -37,7 +37,7 @@
 }
 
 /* ---------- Rodapé ---------- */
-.footer{padding:22px 0;background:#050505;border-top:1px solid var(--line)}
+.footer{padding:22px 0;background:#000;border-top:1px solid var(--line)}
 .footer .shell{display:flex;align-items:center;gap:14px 34px}
 .footer-marca img{display:block;width:34px;height:auto}
 .footer .footer-links,.footer .footer-contato{display:flex;flex-flow:row wrap;align-items:center;gap:4px 22px;margin:0}
@@ -54,7 +54,7 @@
 }
 
 /* ---------- Newsletter ---------- */
-.newsletter{padding:clamp(40px,4.5vw,68px) 0;background:var(--carbon,#0e0e0e);border-top:1px solid var(--line)}
+.newsletter{padding:clamp(40px,4.5vw,68px) 0;background:var(--carbon,#000);border-top:1px solid var(--line)}
 .newsletter__inner{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center}
 .newsletter__copy h2{margin:16px 0 14px;font-family:var(--display);font-size:clamp(30px,3.6vw,52px);line-height:1;letter-spacing:-.045em;color:var(--white)}
 .newsletter__copy p{max-width:46ch;margin:0;color:var(--muted);font-size:clamp(15px,1.4vw,18px);line-height:1.55}
@@ -86,7 +86,7 @@
 
 /* Destaque legível em fundo claro: letra preta com sublinhado verde, como já é na página de contato. */
 .page-hero.light h1 .accent,.poke-story__title h1 span{color:inherit;text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:.09em;text-underline-offset:.09em}
-.portfolio-card__media:after{opacity:1;background:linear-gradient(180deg,rgba(5,5,5,.1) 20%,rgba(5,5,5,.94) 78%)}
+.portfolio-card__media:after{opacity:1;background:linear-gradient(180deg,rgba(0,0,0,.1) 20%,rgba(0,0,0,.94) 78%)}
 .page-hero h1{overflow-wrap:break-word}
 .statement .eyebrow,.lab .eyebrow{display:block;margin-bottom:22px}
 .service-block:nth-child(odd) .eyebrow{color:#11110f}

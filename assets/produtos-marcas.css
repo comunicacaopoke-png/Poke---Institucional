@@ -50,7 +50,7 @@
   font-weight:600;color:#016AF9}
 
 /* ---------- 2 · PLAY.O — void #07070C, violeta #6C63FF ---------- */
-.marca--playo{background:#07070C;color:#EEEEF5;font-family:Inter,system-ui,sans-serif}
+.marca--playo{background:#000;color:#EEEEF5;font-family:Inter,system-ui,sans-serif}
 .marca--playo:before{content:"";position:absolute;z-index:-1;inset:-30% 30% 40% -20%;
   background:radial-gradient(closest-side,rgba(108,99,255,.13),transparent);pointer-events:none}
 .marca--playo .marca__logo{height:40px;filter:drop-shadow(0 0 24px rgba(108,99,255,.20))}
