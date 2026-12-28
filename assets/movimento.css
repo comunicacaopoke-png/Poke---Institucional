@@ -94,3 +94,18 @@ mv-w{display:inline-block}
 /* com um produto aberto, os outros dois dividem a linha por igual */
 .bento__grade:has(.prod.aberto) .prod:not(.aberto){grid-column:span 6;grid-row:auto}
 @media(max-width:850px){.bento__grade:has(.prod.aberto) .prod:not(.aberto){grid-column:1/-1}.bento__grade:has(.prod--ping.aberto) .prod:not(.aberto){grid-column:span 1}}
+
+/* HOME: produtos em barras, sobre preto */
+.projs--prod{background:#000;color:#f7f7f2}.projs--prod h2{color:#f7f7f2}
+.barra--ping{--c:2 58 150;--p:95.5%}.barra--playo{--c:42 32 128;--p:95.5%}.barra--onboarding{--c:122 66 8;--p:95.5%}
+.projs--prod .barra:focus-visible{outline-color:var(--green)}
+
+/* PROJETOS: convite no fim da página */
+.quero{padding:clamp(56px,6.5vw,104px) 0;background:#000;color:#f7f7f2}
+.quero .shell{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,64px)}
+.quero h2{max-width:15em;margin:0;font-size:clamp(32px,4vw,60px);line-height:1.06;letter-spacing:-.035em}
+.quero__bot{flex:none;display:inline-flex;align-items:center;gap:12px;padding:20px 30px;border-radius:999px;background:var(--green);color:#0a0a0a;font-size:19px;font-weight:700;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.quero__bot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.quero__bot:hover{transform:scale(1.04)}.quero__bot:hover svg{transform:translateX(5px)}
+.quero__bot:focus-visible{outline:3px solid #fff;outline-offset:4px}
+@media(max-width:850px){.quero .shell{flex-direction:column;align-items:flex-start}}

@@ -368,3 +368,12 @@
   const inicial = produtos.find(produto => `#${produto.id}` === location.hash);
   if (inicial) abrirProduto(inicial, true);
 })();
+
+// Quem chega pelo botão "Quero um projeto assim" já encontra o pedido começado.
+(() => {
+  const campo = document.querySelector('[data-contact-form] [name="mensagem"]');
+  const projeto = {
+    'fortes': 'do Fortes', 'shine': 'da Shine', 'maura-brandao': 'da Maura Brandão', 'seven-writing': 'do Seven Writing'
+  }[new URLSearchParams(location.search).get('projeto')];
+  if (campo && projeto && !campo.value) campo.value = `Quero um projeto parecido com o ${projeto}.\n`;
+})();
