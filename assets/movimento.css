@@ -34,7 +34,7 @@ mv-w{display:inline-block}
 .mv-story .poke-story__pin>*{position:absolute;inset:0;min-height:0;padding-block:110px 40px}
 .mv-story .poke-story__hero{z-index:1;padding-bottom:clamp(44px,6vw,90px)}
 .mv-story .poke-story__problem{z-index:2;display:flex;align-items:center;background:#f7f7f2}
-.mv-story .poke-story__question{z-index:3;display:flex;align-items:center}
+.mv-story .poke-story__question{z-index:3;display:flex;align-items:center;overflow:hidden}
 .mv-story .poke-story__media{max-height:66svh}.mv-story .poke-story__media img{height:100%}
 .mv-story .poke-story__question h2{font-size:clamp(46px,min(8.6vw,14.5svh),138px)}
 .mv-story .poke-story__title h1{font-size:clamp(34px,min(8.4vw,15svh),136px)}
@@ -60,18 +60,37 @@ mv-w{display:inline-block}
 .service-block__terms{margin-inline:-5px}.chips{margin:-5px}
 
 /* O QUE JÁ FIZEMOS, por tipo de trabalho */
-.feitos{padding:clamp(60px,7vw,116px) 0;background:#0d0d0c;color:#fff;scroll-margin-top:60px}
+.feitos{padding:clamp(60px,7vw,116px) 0;background:#000;color:#fff;scroll-margin-top:60px}
 .feitos h2{margin:0 0 clamp(26px,3.4vw,54px);font-size:clamp(34px,4.6vw,74px);line-height:1.02;letter-spacing:-.035em}
 .feitos__g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(26px,2.6vw,42px) clamp(14px,1.5vw,24px)}
 .obra{grid-column:span 2}.feitos__g--4 .obra,.feitos__g--5 .obra:nth-child(-n+2){grid-column:span 3}
 .obra__foto{display:block;overflow:hidden;aspect-ratio:16/10;border-radius:18px;background:#191816}.obra__foto img{width:100%;height:100%;object-fit:cover}
 .obra__foto--marca,.marcas>span{display:grid;place-items:center}
 .obra__foto--marca img{width:52%;height:auto;max-height:62%;object-fit:contain;transition:transform .7s cubic-bezier(.2,.7,.2,1)}.obra:hover .obra__foto--marca img{transform:scale(1.07)}
-.cor-fortes{background:#9a5f2b}.cor-shine{background:#2b1b12}.cor-seven{background:#042f40}
+.cor-fortes{background:#9a5f2b}.cor-seven{background:#042f40}
 .cor-ping{background:radial-gradient(120% 120% at 25% 15%,#0b4bb3,#061226 70%)}.cor-playo{background:radial-gradient(120% 120% at 78% 15%,#33246f,#0c0820 70%)}
 .obra__t{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:15px;font-size:clamp(17px,1.2vw,19px);line-height:1.35;color:#c9c9c2}.obra__t b{display:block;font-size:clamp(19px,1.5vw,24px);color:#fff}
 .obra__t svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.obra:hover svg{transform:translateX(6px)}
-.service-block__media.marcas{display:grid;grid-template:1.25fr 1fr 1fr/1fr 1fr;background:none!important}.marcas>span:first-child{grid-column:span 2}.marcas img{width:54%;height:auto;max-height:64%;object-fit:contain}.marcas>span:first-child img{width:44%}
+.service-block__media.marcas{display:grid;grid-template:1fr 1fr/1fr 1fr;background:none!important}.marcas img{width:54%;height:auto;max-height:64%;object-fit:contain}.marcas img{width:62%}
 .marcas>span{min-height:0;overflow:hidden}
 @media(max-width:700px){.feitos__g{grid-template-columns:minmax(0,1fr)}.feitos__g .obra.obra{grid-column:auto}.service-block__media.marcas{aspect-ratio:1/1}}
 @media(max-width:400px){.fatos span{padding:8px 12px;font-size:14px;margin:4px 3px}.chips label{margin:4px 3px}.chips span{padding:12px 13px;font-size:15px}}
+
+/* PRETO: um só no site inteiro, sempre #000. Qualquer outro tom muda de cor
+   de um pedaço da tela para o outro no Chrome. Foto em fundo escuro termina em preto. */
+.page-hero--image:after,.cta:after{content:"";position:absolute!important;z-index:-1!important;inset:0;pointer-events:none;background:linear-gradient(#000,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 66%,#000)}
+.cta{position:relative;isolation:isolate}
+@media(max-width:850px){.projs--home~.cta:after{background:none}}
+
+/* PRODUTOS: telas de verdade, com dados de exemplo */
+.prod--ping .prod__corpo,.prod--playo .prod__corpo{grid-template-columns:.62fr 1.38fr;gap:clamp(20px,2.6vw,44px)}
+.prod__corpo .tela{border:0;border-radius:16px}
+.prod__telas{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px)}
+.prod--ob .prod__corpo{grid-template-columns:minmax(0,1fr)}
+.pg-ping .tela{border:0;border-radius:20px;box-shadow:none}
+.pg-ping__grade--inv>:first-child{order:2}
+.pg-ping__escuro{padding:clamp(60px,7vw,110px) 0;background:#000}.pg-ping__escuro h2{margin:0 0 14px;font-size:clamp(34px,4vw,62px);line-height:1.04;letter-spacing:-.035em}
+@media(max-width:850px){.prod__telas{grid-template-columns:minmax(0,1fr)}.prod--ping .prod__corpo,.prod--playo .prod__corpo{grid-template-columns:minmax(0,1fr)}.pg-ping__grade--inv>:first-child{order:0}}
+/* com um produto aberto, os outros dois dividem a linha por igual */
+.bento__grade:has(.prod.aberto) .prod:not(.aberto){grid-column:span 6;grid-row:auto}
+@media(max-width:850px){.bento__grade:has(.prod.aberto) .prod:not(.aberto){grid-column:1/-1}.bento__grade:has(.prod--ping.aberto) .prod:not(.aberto){grid-column:span 1}}

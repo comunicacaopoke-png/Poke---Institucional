@@ -157,6 +157,7 @@
   const entre = (valor, de, ate) => limite((valor - de) / (ate - de));
   const curva = valor => valor * valor * (3 - 2 * valor);
   const volta = valor => { const t = valor - 1; return 1 + 2.4 * t * t * t + 1.4 * t * t; };
+  const nevoa = valor => valor > .05 ? `blur(${valor}px)` : 'none';
   const cenas = [];
   const cena = (secao, medir, pintar) => { if (secao) cenas.push({ secao, medir, pintar, atual: null }); };
   const presa = secao => limite(-secao.getBoundingClientRect().top / Math.max(secao.offsetHeight - innerHeight, 1));
@@ -201,7 +202,7 @@
     if (cabe(historia, 'mv-story', () => [...historia.querySelector('.poke-story__pin').children])) {
       const q = seletor => historia.querySelector(seletor);
       const titulo = q('.poke-story__title'), lead = q('.poke-story__lead'), problema = q('.poke-story__problem'), moldura = q('.poke-story__media'), foto = q('.poke-story__media img'), pergunta = q('.poke-story__question');
-      const falas = [...q('.poke-story__copy').children], gritos = [...pergunta.querySelector('.shell').children];
+      const falas = [...q('.poke-story__copy').children], texto = pergunta.querySelector('.shell'), pino = pergunta.parentElement, gritos = [...texto.children];
       const estreito = innerWidth <= 850;
       partir(titulo.querySelector('h1'));
       tocarTitulo(titulo.querySelector('h1'), 150);
@@ -209,19 +210,23 @@
       cena(historia, presa, p => {
         const sai = curva(entre(p, .07, .28)), entra = curva(entre(p, .2, .42)), preto = curva(entre(p, .6, .78));
         titulo.style.transform = `translate3d(${-70 * sai}vw,${-8 * sai}vh,0) scale(${1 - sai * .12})`;
-        titulo.style.opacity = 1 - sai; titulo.style.filter = `blur(${sai * 14}px)`;
+        titulo.style.opacity = 1 - sai; titulo.style.filter = nevoa(sai * 14);
         lead.style.transform = `translate3d(0,${(estreito ? 14 : -60) * sai}vh,0)`; lead.style.opacity = 1 - sai;
-        problema.style.opacity = entre(p, .2, .3); problema.style.visibility = p > .2 ? 'visible' : 'hidden';
+        problema.style.opacity = entre(p, .2, .3); problema.style.visibility = p > .2 && preto < 1 ? 'visible' : 'hidden';
         moldura.style.transform = `translate3d(${-40 * (1 - entra)}vw,${(estreito ? -12 : 50) * (1 - entra)}vh,0) scale(${.7 + entra * .3 - preto * .08})`;
         foto.style.transform = `scale(${1.45 - .45 * entre(p, .2, .7)})`;
         falas.forEach((fala, i) => {
           const t = entre(p, .27 + i * .035, .4 + i * .035);
-          fala.style.opacity = t; fala.style.transform = `translate3d(0,${90 * (1 - volta(t))}px,0)`; fala.style.filter = `blur(${(1 - t) * 10}px)`;
+          fala.style.opacity = t; fala.style.transform = `translate3d(0,${90 * (1 - volta(t))}px,0)`; fala.style.filter = nevoa((1 - t) * 10);
         });
-        pergunta.style.clipPath = `inset(${100 - preto * 100}% 0 0 0)`;
+        const falta = (1 - preto) * 100;
+        pergunta.style.visibility = preto > 0 ? 'visible' : 'hidden';
+        pergunta.style.transform = falta ? `translateY(${falta}%)` : 'none';
+        texto.style.transform = falta ? `translateY(${falta / 100 * -innerHeight}px)` : 'none';
+        pino.style.background = preto === 1 ? '#000' : '';
         gritos.forEach((grito, i) => {
           const t = entre(p, .68 + i * .05, .84 + i * .05);
-          grito.style.opacity = t; grito.style.transform = `translate3d(0,${110 * (1 - volta(t))}px,0) scale(${.88 + .12 * t})`; grito.style.filter = `blur(${(1 - t) * 12}px)`;
+          grito.style.opacity = t; grito.style.transform = `translate3d(0,${110 * (1 - volta(t))}px,0) scale(${.88 + .12 * t})`; grito.style.filter = nevoa((1 - t) * 12);
         });
       });
     }
@@ -229,10 +234,10 @@
       const titulo = lista.querySelector('.poke-principles-story__heading'), itens = [...lista.querySelectorAll('.principle')];
       cena(lista, secao => limite((innerHeight * .6 - secao.getBoundingClientRect().top) / (secao.offsetHeight - innerHeight * .4)), p => {
         const t0 = entre(p, 0, .2);
-        titulo.style.opacity = t0; titulo.style.transform = `translate3d(0,${90 * (1 - volta(t0))}px,0)`; titulo.style.filter = `blur(${(1 - t0) * 12}px)`;
+        titulo.style.opacity = t0; titulo.style.transform = `translate3d(0,${90 * (1 - volta(t0))}px,0)`; titulo.style.filter = nevoa((1 - t0) * 12);
         itens.forEach((item, i) => {
           const t = entre(p, .2 + i * .14, .36 + i * .14);
-          item.style.opacity = t; item.style.transform = `translate3d(0,${110 * (1 - volta(t))}px,0) scale(${.94 + .06 * t})`; item.style.filter = `blur(${(1 - t) * 8}px)`;
+          item.style.opacity = t; item.style.transform = `translate3d(0,${110 * (1 - volta(t))}px,0) scale(${.94 + .06 * t})`; item.style.filter = nevoa((1 - t) * 8);
         });
       });
     }
@@ -240,7 +245,7 @@
       const [titulo, acao] = fecho.querySelector('.shell>div').children;
       cena(fecho, secao => limite((innerHeight * .7 - secao.getBoundingClientRect().top) / (secao.offsetHeight - innerHeight * .3)), p => {
         const t = curva(entre(p, .05, .6)), b = entre(p, .55, .8);
-        titulo.style.opacity = t; titulo.style.transformOrigin = '0 50%'; titulo.style.transform = `scale(${.62 + .38 * t})`; titulo.style.filter = `blur(${(1 - t) * 16}px)`;
+        titulo.style.opacity = t; titulo.style.transformOrigin = '0 50%'; titulo.style.transform = `scale(${.62 + .38 * t})`; titulo.style.filter = nevoa((1 - t) * 16);
         acao.style.opacity = b; acao.style.transform = `translate3d(0,${70 * (1 - volta(b))}px,0)`;
       });
     }
