@@ -164,6 +164,13 @@
   const saindo = secao => limite(-secao.getBoundingClientRect().top / Math.max(secao.offsetHeight, 1));
   const cruzando = secao => { const r = secao.getBoundingClientRect(); return limite((innerHeight - r.top) / (innerHeight + r.height)); };
 
+  /* Paradas: trechos em que a cena está no meio do caminho (fora de foco).
+     Quem solta a rolagem ali é levado até o fim do trecho, no sentido em que ia. */
+  const paradas = [];
+  const parada = (secao, topo, curso, zonas) => paradas.push({
+    zonas, y: p => scrollY + secao.getBoundingClientRect().top - topo() + p * curso(secao)
+  });
+
   const montarCenas = () => {
     // Topos: a imagem cresce e o texto se dissolve quando a página sobe.
     const heroi = document.querySelector('.hero');
@@ -202,19 +209,36 @@
     if (cabe(historia, 'mv-story', () => [...historia.querySelector('.poke-story__pin').children])) {
       const q = seletor => historia.querySelector(seletor);
       const titulo = q('.poke-story__title'), lead = q('.poke-story__lead'), problema = q('.poke-story__problem'), moldura = q('.poke-story__media'), foto = q('.poke-story__media img'), pergunta = q('.poke-story__question');
-      const falas = [...q('.poke-story__copy').children], texto = pergunta.querySelector('.shell'), pino = pergunta.parentElement, gritos = [...texto.children];
+      const falas = [...q('.poke-story__copy').children], texto = pergunta.querySelector('.shell'), pino = pergunta.parentElement, gritos = [...texto.firstElementChild.children, ...texto.querySelectorAll('li')];
       const estreito = innerWidth <= 850;
       partir(titulo.querySelector('h1'));
       tocarTitulo(titulo.querySelector('h1'), 150);
       tocar(lead.firstElementChild || lead, 'dissolve', 750);
+      foto.animate([{ opacity: 0, filter: 'blur(14px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 1200, delay: 350, easing: maciez, fill: 'backwards' });
+      // A foto da abertura é a mesma da segunda cena: começa no canto livre e viaja até o lugar dela.
+      const lugar = { x: 0, y: 0, s: 1 };
+      const canto = peca => { let x = 0, y = 0; for (let n = peca; n && n !== pino; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y, w: peca.offsetWidth, h: peca.offsetHeight }; };
+      const situar = () => {
+        const m = canto(moldura), l = canto(lead), t = canto(titulo);
+        if (innerWidth <= 850) { lugar.x = lugar.y = 0; lugar.s = 1; return; }
+        lugar.s = Math.min(l.w / m.w, (l.y - 28 - 96) / m.h);
+        lugar.x = l.x - m.x; lugar.y = Math.max(96, Math.min(t.y, l.y - 28 - m.h * lugar.s)) - m.y;
+      };
+      situar();
+      moldura.style.transformOrigin = '0 0';
+      const ressituar = () => { situar(); cenas.forEach(item => { if (item.secao === historia) item.atual = null; }); pedir(); };
+      addEventListener('resize', ressituar);
+      // A letra do site chega depois e muda o tamanho dos textos: mede de novo.
+      document.fonts?.ready.then(ressituar);
       cena(historia, presa, p => {
         const sai = curva(entre(p, .07, .28)), entra = curva(entre(p, .2, .42)), preto = curva(entre(p, .6, .78));
         titulo.style.transform = `translate3d(${-70 * sai}vw,${-8 * sai}vh,0) scale(${1 - sai * .12})`;
         titulo.style.opacity = 1 - sai; titulo.style.filter = nevoa(sai * 14);
-        lead.style.transform = `translate3d(0,${(estreito ? 14 : -60) * sai}vh,0)`; lead.style.opacity = 1 - sai;
-        problema.style.opacity = entre(p, .2, .3); problema.style.visibility = p > .2 && preto < 1 ? 'visible' : 'hidden';
-        moldura.style.transform = `translate3d(${-40 * (1 - entra)}vw,${(estreito ? -12 : 50) * (1 - entra)}vh,0) scale(${.7 + entra * .3 - preto * .08})`;
-        foto.style.transform = `scale(${1.45 - .45 * entre(p, .2, .7)})`;
+        lead.style.transform = `translate3d(0,${(estreito ? 14 : 30) * sai}vh,0)`; lead.style.opacity = 1 - sai;
+        problema.style.visibility = preto < 1 ? 'visible' : 'hidden';
+        const viagem = curva(entre(p, .07, .4));
+        moldura.style.transform = `translate3d(${lugar.x * (1 - viagem)}px,${lugar.y * (1 - viagem)}px,0) scale(${lugar.s + (1 - lugar.s) * viagem})`;
+        foto.style.transform = `scale(${1.3 - .3 * entre(p, 0, .7)})`;
         falas.forEach((fala, i) => {
           const t = entre(p, .27 + i * .035, .4 + i * .035);
           fala.style.opacity = t; fala.style.transform = `translate3d(0,${90 * (1 - volta(t))}px,0)`; fala.style.filter = nevoa((1 - t) * 10);
@@ -225,29 +249,39 @@
         texto.style.transform = falta ? `translateY(${falta / 100 * -innerHeight}px)` : 'none';
         pino.style.background = preto === 1 ? '#000' : '';
         gritos.forEach((grito, i) => {
-          const t = entre(p, .68 + i * .05, .84 + i * .05);
+          const t = entre(p, .68 + i * .035, .84 + i * .035);
           grito.style.opacity = t; grito.style.transform = `translate3d(0,${110 * (1 - volta(t))}px,0) scale(${.88 + .12 * t})`; grito.style.filter = nevoa((1 - t) * 12);
         });
       });
     }
+    if (historia.classList.contains('mv-story')) {
+      const falas = historia.querySelector('.poke-story__copy').children.length, gritos = 2 + historia.querySelectorAll('.poke-story__question li').length;
+      parada(historia, () => 0, secao => secao.offsetHeight - innerHeight, [[.07, .4 + (falas - 1) * .035], [.6, .84 + (gritos - 1) * .035]]);
+    }
     if (innerWidth > 850 && cabe(lista, 'mv-lista', () => [lista.firstElementChild])) {
       const titulo = lista.querySelector('.poke-principles-story__heading'), itens = [...lista.querySelectorAll('.principle')];
-      cena(lista, secao => limite((innerHeight * .6 - secao.getBoundingClientRect().top) / (secao.offsetHeight - innerHeight * .4)), p => {
-        const t0 = entre(p, 0, .2);
+      cena(lista, secao => limite((innerHeight * .95 - secao.getBoundingClientRect().top) / (secao.offsetHeight - innerHeight * .05)), p => {
+        const t0 = entre(p, .1, .3);
         titulo.style.opacity = t0; titulo.style.transform = `translate3d(0,${90 * (1 - volta(t0))}px,0)`; titulo.style.filter = nevoa((1 - t0) * 12);
         itens.forEach((item, i) => {
-          const t = entre(p, .2 + i * .14, .36 + i * .14);
+          const t = entre(p, .25 + i * .1, .42 + i * .1);
           item.style.opacity = t; item.style.transform = `translate3d(0,${110 * (1 - volta(t))}px,0) scale(${.94 + .06 * t})`; item.style.filter = nevoa((1 - t) * 8);
         });
       });
     }
+    if (lista.classList.contains('mv-lista')) parada(lista, () => innerHeight * .95, secao => secao.offsetHeight - innerHeight * .05, [[.04, .72]]);
     if (cabe(fecho, 'mv-fecho', () => [fecho.firstElementChild])) {
-      const [titulo, acao] = fecho.querySelector('.shell>div').children;
+      const [titulo, acao, fotos] = fecho.querySelector('.shell>div').children;
       cena(fecho, secao => limite((innerHeight * .7 - secao.getBoundingClientRect().top) / (secao.offsetHeight - innerHeight * .3)), p => {
         const t = curva(entre(p, .05, .6)), b = entre(p, .55, .8);
         titulo.style.opacity = t; titulo.style.transformOrigin = '0 50%'; titulo.style.transform = `scale(${.62 + .38 * t})`; titulo.style.filter = nevoa((1 - t) * 16);
+        [...fotos.children].forEach((peca, i) => {
+          const f = entre(p, .3 + i * .09, .52 + i * .09);
+          peca.style.opacity = f; peca.style.transform = `scale(${.7 + .3 * volta(f)})`; peca.style.filter = nevoa((1 - f) * 12);
+        });
         acao.style.opacity = b; acao.style.transform = `translate3d(0,${70 * (1 - volta(b))}px,0)`;
       });
+      parada(fecho, () => innerHeight * .7, secao => secao.offsetHeight - innerHeight * .3, [[.05, .8]]);
     }
   };
 
@@ -266,6 +300,75 @@
     if (falta) quadro = requestAnimationFrame(pintar);
   };
   const pedir = () => { if (!quadro) quadro = requestAnimationFrame(pintar); };
+
+  /* ---------- Rolagem com inércia ----------
+     A roda do mouse move um alvo e a página vai até ele como numa mola, sem tranco:
+     quando a pessoa para, ela ainda anda um pouco e estaciona devagar.
+     No toque, a inércia já é do aparelho. */
+  const FIRME = 7.5, MANSA = 4.2;
+  let onde = 0, alvo = 0, veloz = 0, forca = FIRME, relogio = 0, viva = 0, sentido = 1, antes = scrollY, lido = 0, tocando = false, espera2 = 0;
+  const fundo = () => document.documentElement.scrollHeight - innerHeight;
+  const parar = () => { cancelAnimationFrame(viva); viva = 0; veloz = 0; };
+  const andar = agora => {
+    const dt = Math.min((agora - relogio) / 1000, .05); relogio = agora;
+    // Algo mudou a página no caminho (um item abriu, por exemplo): segue a partir dali.
+    const desvio = scrollY - lido;
+    if (Math.abs(desvio) > 2) { onde += desvio; alvo += desvio; }
+    alvo = Math.min(Math.max(alvo, 0), fundo());
+    const k = veloz + forca * (onde - alvo), queda = Math.exp(-forca * dt), longe = onde - alvo;
+    onde = alvo + (longe + k * dt) * queda;
+    veloz = (veloz - forca * k * dt) * queda;
+    const chegou = Math.abs(alvo - onde) < .4 && Math.abs(veloz) < 8;
+    scrollTo({ top: chegou ? alvo : onde, behavior: 'instant' });
+    lido = scrollY;
+    if (chegou) { viva = 0; veloz = 0; } else viva = requestAnimationFrame(andar);
+  };
+  const partirPara = (destino, mola) => {
+    if (!viva) { onde = lido = scrollY; veloz = 0; relogio = performance.now(); }
+    alvo = destino; forca = mola;
+    if (!viva) viva = requestAnimationFrame(andar);
+  };
+  const acomodar = () => {
+    if (tocando || document.querySelector('dialog[open]')) return;
+    const chegada = viva ? alvo : scrollY;
+    for (const { zonas, y } of paradas) for (const [de, ate] of zonas) {
+      const a = y(de), b = y(ate);
+      if (chegada > a + 6 && chegada < b - 6) { partirPara(sentido > 0 ? b : a, MANSA); return; }
+    }
+  };
+  const depois = ms => { clearTimeout(espera2); if (paradas.length) espera2 = setTimeout(acomodar, ms); };
+  const rolaPorDentro = (peca, dy) => {
+    for (; peca && peca !== document.body && peca !== document.documentElement; peca = peca.parentElement) {
+      if (peca.tagName === 'DIALOG') return true;
+      const sobra = peca.scrollHeight - peca.clientHeight;
+      if (sobra > 1 && /auto|scroll/.test(getComputedStyle(peca).overflowY) && (dy > 0 ? peca.scrollTop < sobra - 1 : peca.scrollTop > 0)) return true;
+    }
+    return false;
+  };
+  addEventListener('wheel', evento => {
+    if (evento.defaultPrevented || evento.ctrlKey || evento.metaKey || evento.shiftKey || !evento.deltaY || Math.abs(evento.deltaX) > Math.abs(evento.deltaY)) return;
+    if (document.querySelector('dialog[open]') || rolaPorDentro(evento.target, evento.deltaY) || getComputedStyle(document.body).overflowY === 'hidden' && getComputedStyle(document.documentElement).overflowY === 'hidden') return;
+    evento.preventDefault();
+    const passo = evento.deltaY * (evento.deltaMode === 1 ? 36 : evento.deltaMode === 2 ? innerHeight * .9 : 1) * 1.15;
+    const novo = Math.sign(passo);
+    // Mudou de ideia no meio: responde na hora, a partir de onde está.
+    const base = viva && novo === sentido && forca === FIRME ? alvo : viva ? onde : scrollY;
+    let destino = base + passo;
+    // Girou de novo enquanto a cena se acomodava: só apressa o que falta.
+    if (viva && novo === sentido && forca === MANSA) destino = novo > 0 ? Math.max(alvo, destino) : Math.min(alvo, destino);
+    sentido = novo;
+    partirPara(Math.min(Math.max(destino, 0), fundo()), FIRME);
+    depois(150);
+  }, { passive: false });
+  addEventListener('touchstart', () => { tocando = true; parar(); clearTimeout(espera2); }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(nome => addEventListener(nome, evento => { tocando = evento.touches.length > 0; depois(170); }, { passive: true }));
+  addEventListener('pointerdown', evento => { if (evento.pointerType === 'mouse') { parar(); clearTimeout(espera2); } });
+  addEventListener('keydown', () => { parar(); clearTimeout(espera2); });
+  addEventListener('scroll', () => {
+    if (!viva && scrollY !== antes) { sentido = scrollY > antes ? 1 : -1; if (!('onscrollend' in window)) depois(190); else clearTimeout(espera2); }
+    antes = scrollY;
+  }, { passive: true });
+  addEventListener('scrollend', () => { if (!viva) depois(60); });
 
   montarCenas();
   preparar();

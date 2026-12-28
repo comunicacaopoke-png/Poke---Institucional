@@ -29,22 +29,22 @@ mv-w{display:inline-block}
 @media(max-width:600px){.barra:before{background:linear-gradient(0deg,rgb(var(--c)) 39%,rgb(var(--c) / 0) 60%)}}
 
 /* SOBRE NÓS: a história presa na tela, conduzida pela rolagem */
-.mv-story{position:relative;height:460svh}
+.mv-story{position:relative;height:380svh}
 .mv-story .poke-story__pin,.mv-lista .poke-principles-story__pin,.mv-fecho .poke-closing-story__pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .mv-story .poke-story__pin>*{position:absolute;inset:0;min-height:0;padding-block:110px 40px}
 .mv-story .poke-story__hero{z-index:1;padding-bottom:clamp(44px,6vw,90px)}
-.mv-story .poke-story__problem{z-index:2;display:flex;align-items:center;background:#f7f7f2}
+.mv-story .poke-story__problem{z-index:2;display:flex;align-items:center;background:none}
 .mv-story .poke-story__question{z-index:3;display:flex;align-items:center;overflow:hidden}
 .mv-story .poke-story__media{max-height:66svh}.mv-story .poke-story__media img{height:100%}
 .mv-story .poke-story__question h2{font-size:clamp(46px,min(8.6vw,14.5svh),138px)}
 .mv-story .poke-story__title h1{font-size:clamp(34px,min(8.4vw,15svh),136px)}
-.mv-lista{position:relative;height:300svh;padding:0}.mv-lista .poke-principles-story__pin{display:flex;align-items:center;padding-top:72px}
+.mv-lista{position:relative;height:200svh;padding:0}.mv-lista .poke-principles-story__pin{display:flex;align-items:center;padding-top:72px}
 .mv-lista .poke-principles-story__heading{margin-bottom:clamp(20px,4svh,56px)}.mv-lista .principle{padding-block:clamp(14px,2.6svh,30px)}
 .mv-lista .poke-principles-story__heading h2{font-size:clamp(34px,min(5.6vw,10svh),90px)}
-.mv-fecho{position:relative;height:210svh;padding:0}.mv-fecho .poke-closing-story__pin{display:flex;align-items:center;padding-top:72px}
+.mv-fecho{position:relative;height:165svh;padding:0}.mv-fecho .poke-closing-story__pin{display:flex;align-items:center;padding-top:72px}
 .poke-story__pin .shell,.poke-principles-story__pin .shell,.poke-closing-story__pin .shell{width:100%}
 @media(max-width:850px){
-.mv-story{height:400svh}.mv-story .poke-story__pin>*{padding-block:92px 28px}
+.mv-story{height:340svh}.mv-story .poke-story__pin>*{padding-block:92px 28px}
 .mv-story .poke-story__title h1{font-size:clamp(34px,11vw,58px)}
 .mv-story .poke-story__media{aspect-ratio:auto;height:30svh}.mv-story .poke-story__problem-grid{gap:20px}
 .mv-story .poke-story__copy h2{margin:10px 0 14px;font-size:clamp(32px,9vw,46px)}.mv-story .poke-story__copy.prose{font-size:clamp(16px,4.3vw,19px);line-height:1.42}.mv-story .poke-story__copy p{margin:0 0 10px}
@@ -109,3 +109,50 @@ mv-w{display:inline-block}
 .quero__bot:hover{transform:scale(1.04)}.quero__bot:hover svg{transform:translateX(5px)}
 .quero__bot:focus-visible{outline:3px solid #fff;outline-offset:4px}
 @media(max-width:850px){.quero .shell{flex-direction:column;align-items:flex-start}}
+
+/* TOPOS SEM FOTO: o título começa logo abaixo do menu e o conteúdo vem em seguida */
+.page-hero:not(.page-hero--image){min-height:0;padding:clamp(48px,5vw,84px) 0 clamp(30px,3vw,48px)}
+.page-hero:not(.page-hero--image)+.section{padding-top:clamp(20px,2vw,32px)}
+.page-hero:not(.page-hero--image)+.section .article-gallery{margin-top:0}
+@media(max-width:850px){.page-hero:not(.page-hero--image) .page-hero__grid{gap:0}.page-hero:not(.page-hero--image) .page-hero__lead{margin-top:18px}.article-gallery__intro{margin-bottom:18px}.article-gallery__intro p{margin-top:8px}}
+
+/* SOBRE NÓS: dobras preenchidas */
+.poke-story__question{padding-block:clamp(64px,7vw,110px)}
+.poke-story__question .shell{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(34px,5vw,90px);align-items:end}
+.poke-story__perguntas{list-style:none;margin:0;padding:0}
+.poke-story__perguntas li{padding:clamp(18px,2vw,30px) 0;border-top:1px solid rgba(255,255,255,.22);font-size:clamp(23px,2.3vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.025em}
+.poke-story__perguntas li:last-child{color:var(--green);border-bottom:1px solid rgba(255,255,255,.22)}
+.poke-principles-story{padding-block:clamp(56px,6vw,100px)}.poke-closing-story{padding-block:clamp(56px,6vw,100px)}
+.poke-closing-story .shell>div{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(30px,4vw,70px);align-items:center}
+.poke-closing-story h2{align-self:end;font-size:clamp(40px,5.7vw,92px)}
+.poke-closing-story h2+div{grid-column:1;align-self:start}.poke-closing-story .nav-cta{margin-top:clamp(24px,2.6vw,40px)}
+.fecho-fotos{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px)}
+.fecho-fotos a{position:relative;overflow:hidden;aspect-ratio:1/.92;border-radius:16px;background:#000}
+.fecho-fotos img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.fecho-fotos a:hover img{transform:scale(1.06)}
+.fecho-fotos a:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.8))}
+.fecho-fotos span{position:absolute;z-index:1;left:16px;right:12px;bottom:13px;font-size:clamp(15px,1.2vw,18px);font-weight:700;line-height:1.15}
+.fecho-fotos a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(min-width:851px){.mv-story .poke-story__hero{align-items:center;padding-block:96px 24px}}
+@media(max-width:850px){
+.poke-story__hero{min-height:0;padding-block:48px 40px}
+.mv-story .poke-story__hero{align-items:flex-start;padding-top:calc(92px + 37svh + 24px)}
+.mv-story .poke-story__problem{align-items:flex-start}
+.mv-story .poke-story__media{height:37svh}
+.mv-story .poke-story__hero>.shell,.mv-story .poke-story__problem>.shell{margin-block:0}
+.poke-story__question .shell{grid-template-columns:minmax(0,1fr)}
+.mv-story .poke-story__question h2{font-size:clamp(42px,min(16vw,8.6svh),96px)}
+.poke-closing-story .shell>div{grid-template-columns:minmax(0,1fr)}.poke-closing-story h2{font-size:clamp(38px,11.6vw,72px)}
+.fecho-fotos{grid-column:1;grid-row:auto;margin-top:26px}.fecho-fotos a{aspect-ratio:1/.72}
+}
+/* a primeira cena começa por baixo do menu, sem sobra em cima */
+.a-poke-story main:has(>.mv-story){margin-top:-82px}
+@media(max-width:850px){.a-poke-story main:has(>.mv-story){margin-top:-72px}}
+@media(max-width:850px) and (max-height:760px){
+.mv-story .poke-story__pin>*{padding-block:86px 18px}
+.mv-story .poke-story__media{height:27svh}
+.mv-story .poke-story__hero{padding-top:calc(86px + 27svh + 18px)}
+.mv-story .poke-story__title h1{margin-top:12px;font-size:clamp(32px,10.4vw,52px)}.mv-story .poke-story__hero-grid{gap:18px}
+.mv-story .poke-story__lead{font-size:18px}
+.mv-story .poke-story__copy.prose{font-size:16px}.mv-story .poke-story__copy h2{font-size:clamp(28px,8vw,40px);margin:8px 0 10px}
+.fecho-fotos{margin-top:18px}.fecho-fotos a{aspect-ratio:1/.6}
+}

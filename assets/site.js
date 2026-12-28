@@ -138,6 +138,23 @@
       gallery.onpointerleave = () => activate(defaultIndex);
       activate(defaultIndex);
       gallery.classList.add('is-ready');
+      // No celular não existe passar o mouse: os artigos acendem sozinhos, um de cada vez.
+      clearInterval(gallery.pokePisca);
+      if (prefersReducedMotion || !matchMedia('(hover:none),(max-width:850px)').matches) return;
+      cards.forEach(card => { card.onpointerenter = null; });
+      gallery.onpointerleave = null;
+      let vez = 0;
+      const naTela = () => { const r = gallery.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+      activate(vez);
+      gallery.pokePisca = setInterval(() => {
+        if (document.hidden || !naTela() || gallery.contains(document.activeElement)) return;
+        // Pula para o próximo que esteja à vista, para sempre haver um aceso na tela.
+        for (let i = 1; i <= cards.length; i++) {
+          const proximo = (vez + i) % cards.length, r = cards[proximo].getBoundingClientRect();
+          if (r.top < innerHeight - 60 && r.bottom > 120) { vez = proximo; break; }
+        }
+        activate(vez);
+      }, 1700);
     });
   };
   initializeArticleGalleries();
